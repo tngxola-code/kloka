@@ -1,0 +1,10 @@
+TenantJWT:
+  type: http
+  scheme: bearer
+  bearerFormat: JWT
+  description: Short-lived TENANT_JWT used only for identity bootstrap operations.
+UserJWT:
+  type: http
+  scheme: bearer
+  bearerFormat: JWT
+  description: USER_JWT used for authenticated business operations.

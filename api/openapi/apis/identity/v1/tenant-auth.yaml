@@ -1,0 +1,39 @@
+openapi: 3.1.0
+info:
+  title: Kloka Identity API — Tenant Authentication
+  version: 1.0.0
+  description: First trust boundary. Tenant credentials exchange for a short-lived TENANT_JWT.
+servers:
+  - url: https://api.kloka.dev/identity/v1
+paths:
+  /tenant/auth:
+    post:
+      operationId: authenticateTenant
+      summary: Authenticate a tenant application and issue a TENANT_JWT.
+      tags: [Tenant Authentication]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                tenantId: { type: string, format: uuid }
+                tenantSecret: { type: string, minLength: 32 }
+              required: [tenantId, tenantSecret]
+      responses:
+        '200':
+          description: Tenant authenticated.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  tenantToken: { type: string }
+                  tokenType: { type: string, const: Bearer }
+                  expiresIn: { type: integer }
+                required: [tenantToken, tokenType, expiresIn]
+        '401':
+          $ref: '../../../components/responses/errors.yaml#/Unauthorized'
+        '429':
+          $ref: '../../../components/responses/errors.yaml#/TooManyRequests'

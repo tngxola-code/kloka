@@ -1,0 +1,11 @@
+ProblemDetails:
+  type: object
+  description: RFC 7807 problem details object used for all error responses.
+  properties:
+    type: { type: string, format: uri }
+    title: { type: string }
+    status: { type: integer }
+    detail: { type: string }
+    instance: { type: string, format: uri }
+    traceId: { type: string }
+  required: [type, title, status]

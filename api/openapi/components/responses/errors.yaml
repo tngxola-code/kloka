@@ -1,0 +1,12 @@
+Unauthorized:
+  description: Authentication failed or token missing/expired.
+  content:
+    application/problem+json:
+      schema:
+        $ref: '../schemas/common/error.yaml#/ProblemDetails'
+TooManyRequests:
+  description: Rate limit exceeded.
+  content:
+    application/problem+json:
+      schema:
+        $ref: '../schemas/common/error.yaml#/ProblemDetails'

@@ -1,0 +1,8 @@
+PageMeta:
+  type: object
+  properties:
+    page: { type: integer, minimum: 1 }
+    pageSize: { type: integer, minimum: 1, maximum: 200 }
+    totalItems: { type: integer }
+    totalPages: { type: integer }
+  required: [page, pageSize, totalItems, totalPages]
